@@ -1,0 +1,30 @@
+[package]
+name = "fresh-drink-timer"
+version = "0.1.0"
+edition = "2021"
+description = "Timer pour refroidir ta boisson à la bonne température"
+
+[lib]
+name = "fresh_drink_timer_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "fresh-drink-timer"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+tauri-plugin-store = "2"
+tauri-plugin-http = "2"
+tauri-plugin-geolocation = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+uuid = { version = "1", features = ["v4"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
