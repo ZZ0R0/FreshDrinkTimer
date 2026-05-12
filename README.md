@@ -1,6 +1,29 @@
 # FreshDrinkTimer 🍺❄️
 
-Timer pour refroidir ta boisson à la bonne température. Une app Tauri v2 cross-platform (desktop + mobile).
+**Un minuteur qui te dit quand ta boisson est froide.** App Tauri v2 cross-platform
+(desktop + mobile) : un assistant en 4 étapes, un modèle thermodynamique (loi de
+refroidissement de Newton), des notifications même app fermée, et une UX volontairement
+simple — grosses cibles tactiles, peu de texte, dark mode.
+
+[![App](https://img.shields.io/badge/Tauri%20v2-Rust%20%2B%20TypeScript-24C8DB)]()
+[![Platforms](https://img.shields.io/badge/platforms-desktop%20%C2%B7%20Android-informational)]()
+[![Model](https://img.shields.io/badge/model-Newton's%20law%20of%20cooling-blue)]()
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+<!-- TODO: capture / GIF du wizard + du minuteur -->
+<!-- ![wizard](docs/img/wizard.png) -->
+
+```mermaid
+flowchart LR
+    subgraph Wizard["Assistant — 4 étapes"]
+        S1["lieu<br/>(→ météo Open-Meteo + géoloc)"] --> S2["contenant<br/>(verre / canette / bouteille…)"]
+        S2 --> S3["T° de départ"] --> S4["T° cible"]
+    end
+    Wizard --> GUARD["validation<br/>paramètres cohérents + alerte verre+congélateur"]
+    GUARD --> MODEL["modèle thermo (Rust)<br/>lumped capacitance — loi de Newton<br/>→ durée estimée"]
+    MODEL --> TIMER["minuteur persistant<br/>survit à la fermeture de l'app"]
+    TIMER --> NOTIF["notification 'c'est prêt'<br/>même app fermée"]
+```
 
 ## Fonctionnalités
 
